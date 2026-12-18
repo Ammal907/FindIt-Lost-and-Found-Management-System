@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Lost & Found Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>FindIt</h2>
+                <p>Lost & Found Manager</p>
+            </div>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <button class="nav-btn active" data-page="dashboard">
+            <span>▦</span> Dashboard
+        </button>
+        <button class="nav-btn" data-page="reports">
+            <span>▤</span> All Reports
+        </button>
+        <button class="nav-btn" data-page="add">
+            <span>＋</span> Add Report
+        </button>
+        <button class="nav-btn" data-page="queue">
+            <span>⇄</span> Found Queue
+        </button>
+        <button class="nav-btn" data-page="history">
+            <span>↶</span> Undo History
+        </button>
+        <button class="nav-btn" data-page="categories">
+        <span>▦</span> Unique Categories
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <strong>FindIt System</strong>
+                <p>Keep lost and found reports organized.</p>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">LOST AND FOUND MANAGEMENT</p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+            <button class="primary-btn" id="headerAdd">
+                + New Report
+            </button>
+        </header>
+
+        <section id="dashboardPage" class="page">
+            <div class="welcome">
+                <div>
+                    <p class="welcome-label">WELCOME TO FINDIT</p>
+                    <h2>Manage items. Reunite owners.</h2>
+                    <p>Track lost and found items from one place.</p>
+                </div>
+                <div class="welcome-symbol">⌕</div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Reports</span>
+                        <span class="stat-icon blue">▤</span>
+                    </div>
+                    <h2 id="totalStat">0</h2>
+                    <p>All registered reports</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Lost Items</span>
+                        <span class="stat-icon orange">⌕</span>
+                    </div>
+                    <h2 id="lostStat">0</h2>
+                    <p>Items reported missing</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Found Items</span>
+                        <span class="stat-icon green">✓</span>
+                    </div>
+                    <h2 id="foundStat">0</h2>
+                    <p>Items reported found</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Resolved</span>
+                        <span class="stat-icon purple">◆</span>
+                    </div>
+                    <h2 id="resolvedStat">0</h2>
+                    <p>Reports processed</p>
+                </div>
+            </div>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Recent Reports</h2>
+                        <p>Recently registered lost and found items</p>
+                    </div>
+                    <button class="text-btn" data-goto="reports">
+                        View all →
+                    </button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Item</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTable"></tbody>
+                    </table>
+                </div>
+                <div id="recentEmpty" class="empty-state">
+                    <span>▤</span>
+                    <h3>No reports yet</h3>
+                    <p>Add your first lost or found item to get started.</p>
+                    <button class="primary-btn" data-goto="add">
+                        Add First Report
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <section id="reportsPage" class="page hidden">
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>All Reports</h2>
+                        <p>Search, filter, and manage registered items.</p>
+                    </div>
+                    <button class="primary-btn" data-goto="add">
+                        + Add Report
+                    </button>
+                </div>
+
+                <div class="filters">
+                    <input id="searchInput"
+                           type="search"
+                           placeholder="Search ID, name, category, location...">
+
+                    <select id="typeFilter">
+                        <option value="All">All Types</option>
+                        <option value="Lost">Lost</option>
+                        <option value="Found">Found</option>
+                    </select>
+
+                    <select id="statusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Resolved">Resolved</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Item Details</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTable"></tbody>
+                    </table>
+                </div>
+                <div id="reportsEmpty" class="empty-state">
+                    <span>⌕</span>
+                    <h3>No matching reports</h3>
+                    <p>Try another search or add a new report.</p>
+                </div>
+            </section>
+        </section>
+
+        <section id="addPage" class="page hidden">
+            <section class="panel form-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Create New Report</h2>
+                        <p>Enter the details of the lost or found item.</p>
+                    </div>
+                </div>
+
+                <form id="reportForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="reportType">Report Type *</label>
+                            <select id="reportType" required>
+                                <option value="Lost">Lost Item</option>
+                                <option value="Found">Found Item</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="itemName">Item Name *</label>
+                            <input id="itemName" required
+                                   placeholder="e.g. Black wallet">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category *</label>
+                            <input id="category" required
+                                   placeholder="e.g. Accessories">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="color">Color *</label>
+                            <input id="color" required
+                                   placeholder="e.g. Black">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Location *</label>
+                            <input id="location" required
+                                   placeholder="Where was it lost or found?">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reportDate">Date *</label>
+                            <input id="reportDate" type="date" required>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">Description *</label>
+                            <textarea id="description" rows="4" required
+                                      placeholder="Describe the item and any identifying features"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="secondary-btn"
+                                data-goto="dashboard">
+                            Cancel
+                        </button>
+                        <button type="submit" class="primary-btn">
+                            Submit Report
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </section>
+
+        <section id="queuePage" class="page hidden">
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Found-Item Queue</h2>
+                        <p>First-in, first-out processing order.</p>
+                    </div>
+                    <span class="count-badge" id="queueCount">0 pending</span>
+                </div>
+
+                <div class="queue-note">
+                    <strong>FIFO rule</strong>
+                    <p>The oldest pending found report is processed first,
+                       just like the queue in your C++ program.</p>
+                </div>
+
+                <div id="queueList" class="queue-list"></div>
+
+                <div id="queueEmpty" class="empty-state">
+                    <span>✓</span>
+                    <h3>No pending items</h3>
+                    <p>New found-item reports will appear here.</p>
+                </div>
+
+                <div class="queue-footer">
+                    <button id="processNextBtn" class="primary-btn">
+                        Process Next Found Report →
+                    </button>
+                </div>
+            </section>
+        </section>
+
+        <section id="historyPage" class="page hidden">
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Undo History</h2>
+                        <p>Most recent report additions appear first.</p>
+                    </div>
+                    <button class="secondary-btn" id="undoBtn">
+                        ↶ Undo Last Addition
+                    </button>
+                </div>
+                <div id="historyList" class="history-list"></div>
+                <div id="historyEmpty" class="empty-state">
+                    <span>↶</span>
+                    <h3>No undo history</h3>
+                    <p>New report additions will appear here.</p>
+                </div>
+            </section>
+        </section>
+        <section id="categoriesPage" class="page hidden">
+    <section class="panel">
+
+        <div class="panel-heading">
+            <div>
+                <h2>Unique Categories</h2>
+                <p>All distinct categories used in registered reports.</p>
+            </div>
+
+            <button class="primary-btn" id="refreshCategories">
+                Refresh Categories
+            </button>
+        </div>
+
+        <div class="categories-summary">
+            <span>Total Unique Categories</span>
+            <h2 id="categoryCount">0</h2>
+        </div>
+
+        <div id="categoriesList" class="categories-list">
+            <p>Loading categories...</p>
+        </div>
+
+    </section>
+</section>
+
+        <footer class="footer">
+            FindIt Lost & Found Management System
+        </footer>
+    </main>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
