@@ -108,18 +108,6 @@ Each report contains the following information:
   - `httplib.h`
   - `json.hpp` (nlohmann/json)
 
-### Steps to Run
-
-1. Clone or download this repository.
-2. Open the C++ backend project in Visual Studio.
-3. Ensure that the required header libraries are properly configured.
-4. Build and run the C++ backend server.
-5. Open the frontend project in Visual Studio Code.
-6. Run the frontend using a local development server or the project's configured frontend setup.
-7. Use the application through your web browser.
-
-**Note:** The backend and frontend must be running with the correct communication configuration for the application to work properly.
-
 ## Team Members
 
 This project was developed collaboratively by the following two team members:
